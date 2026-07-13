@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: fingerprint-admin
+    env: node
+    region: singapore
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    nodeVersion: "20"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        fromDatabase:
+          name: fingerprint-db
+          property: connectionString
+      - key: API_BASE
+        value: /api
+    healthCheckPath: /api/health
+    
+databases:
+  - name: fingerprint-db
+    databaseName: fingerprint
+    user: fingerprint_user
+    region: singapore
+    plan: free

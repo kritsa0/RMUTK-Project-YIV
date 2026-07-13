@@ -1,0 +1,19 @@
+{
+  "services": [
+    {
+      "type": "web",
+      "name": "fingerprint-admin",
+      "env": "node",
+      "region": "singapore",
+      "plan": "free",
+      "buildCommand": "npm install && npm run build",
+      "startCommand": "npm start",
+      "nodeVersion": "20.10.0",
+      "envVars": {
+        "NODE_ENV": "production",
+        "API_BASE": "/api"
+      },
+      "healthCheckPath": "/api/health"
+    }
+  ]
+}

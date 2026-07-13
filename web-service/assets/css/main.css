@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+  html,
+  body {
+    @apply bg-background text-gray-100 font-sans antialiased overflow-x-hidden h-full min-h-screen;
+    background-color: #09090b;
+    /* Fallback/Explicit */
+  }
+}
+
+/* Form styles */
+@layer base {
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="url"],
+  textarea {
+    @apply block w-full rounded-xl border-surface-700 bg-surface-900/50 text-white shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm transition-colors duration-200;
+  }
+
+  select {
+    @apply block w-full rounded-xl border-surface-700 bg-surface-900/50 text-white shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm transition-colors duration-200 appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20stroke%3D%22%236b7280%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.5%22%20d%3D%22M6%208l4%204%204-4%22%2F%3E%3C%2Fsvg%3E')] bg-[length:1.25rem_1.25rem] bg-no-repeat bg-[right_0.5rem_center] pr-10;
+  }
+
+  label {
+    @apply text-sm font-medium text-gray-400 mb-2 block;
+  }
+}
+
+@layer components {
+
+  /* Modern Background */
+  .modern-bg {
+    @apply min-h-screen relative overflow-hidden bg-background;
+  }
+
+  .modern-bg::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 50%;
+    height: 50%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(9, 9, 11, 0) 70%);
+    filter: blur(80px);
+    z-index: 0;
+    animation: drift 20s infinite alternate;
+  }
+
+  .modern-bg::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    right: -10%;
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(circle, rgba(76, 29, 149, 0.15) 0%, rgba(9, 9, 11, 0) 70%);
+    filter: blur(80px);
+    z-index: 0;
+    animation: drift 25s infinite alternate-reverse;
+  }
+
+  @keyframes drift {
+    0% {
+      transform: translate(0, 0);
+    }
+
+    100% {
+      transform: translate(30px, 30px);
+    }
+  }
+
+  /* Glass Components */
+  .glass-panel {
+    @apply bg-surface-900/60 backdrop-blur-xl border border-surface-700/50 shadow-xl;
+  }
+
+  .glass-header {
+    @apply sticky top-0 z-50 w-full border-b border-surface-800/60 bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60;
+  }
+
+  /* Cards */
+  .stat-card {
+    @apply relative overflow-hidden rounded-xl bg-surface-900/50 border border-surface-800 p-6 transition-all duration-300 hover:border-primary-500/30 hover:shadow-lg hover:shadow-primary-500/5;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:ring-offset-2 focus:ring-offset-background;
+  }
+
+  .btn-primary {
+    @apply bg-primary-600 text-white hover:bg-primary-500 shadow-lg shadow-primary-900/20 hover:shadow-primary-900/40 border border-transparent;
+  }
+
+  .btn-secondary {
+    @apply bg-surface-800 text-gray-200 hover:bg-surface-700 border border-surface-700;
+  }
+
+  /* Table */
+  .modern-table-container {
+    @apply rounded-xl border border-surface-800 overflow-hidden bg-surface-900/30 backdrop-blur-sm;
+  }
+
+  .modern-table {
+    @apply w-full text-left text-sm text-gray-400;
+  }
+
+  .modern-table thead {
+    @apply bg-surface-900/80 text-xs uppercase text-gray-400 border-b border-surface-800;
+  }
+
+  .modern-table th {
+    @apply px-6 py-4 font-medium tracking-wider;
+  }
+
+  .modern-table tbody {
+    @apply divide-y divide-surface-800/50;
+  }
+
+  .modern-table td {
+    @apply px-6 py-4 whitespace-nowrap text-gray-300;
+  }
+
+  .modern-table tr {
+    @apply transition-colors duration-150 hover:bg-surface-800/30;
+  }
+
+  /* Status Badges */
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset backdrop-blur-sm;
+  }
+
+  .badge-success {
+    @apply bg-green-500/10 text-green-400 ring-green-500/20;
+  }
+
+  .badge-danger {
+    @apply bg-red-500/10 text-red-400 ring-red-500/20;
+  }
+
+  .badge-warning {
+    @apply bg-yellow-500/10 text-yellow-400 ring-yellow-500/20;
+  }
+
+  .badge-info {
+    @apply bg-blue-500/10 text-blue-400 ring-blue-500/20;
+  }
+
+  .badge-neutral {
+    @apply bg-gray-500/10 text-gray-400 ring-gray-500/20;
+  }
+}
